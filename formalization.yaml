@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1033: a 61-vertex graph showing that h(n) ≥ 3n/2 fails"
+  description: >-
+    A Lean 4 proof of the Formal Conjectures statement erdos_1033.variants.three_halves: it is not
+    true that every graph on n vertices with more than n²/4 edges has a triangle whose degree sum
+    is at least 3n/2. The witness is an explicit graph on 61 vertices, the blow-up of a 7-vertex
+    graph with 11 edges into independent parts of sizes 13, 6, 11, 7, 11, 6, 7. It has 931 edges
+    (4 · 931 > 61²) and every triangle has degree sum 91 (2 · 91 < 3 · 61). Degrees are checked
+    by decide, the edge count follows from the handshake lemma, and triangles of the blow-up are
+    reduced to the four triangles of the base graph.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C07"]
+
+sources:
+  - title: "Erdős Problem 1033"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1033"
+    type: "web conjecture list"
+    location: "https://www.erdosproblems.com/1033"
+    relationship: "formalizes"
+    note: "The problem page records Erdős's question whether h(n) ≥ 3n/2 and its negative answer."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: ErdosProblems/1033.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/1033.lean"
+    relationship: "other"
+    note: >-
+      Source of the Lean statement, copied verbatim (Apache License 2.0). The statement carries
+      no proof there. Its docstring attributes the negative answer to the Erdős–Laskar
+      construction; the witness used here is a different, finite graph found by computer search.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "Erdős Problem 1033 (main statement)"
+    id: "PALOMAR-2026-11-03-000006"
+    location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000006"
+    relationship: "other"
+    note: >-
+      Proves the asymptotic statement erdos_1033 of the same Formal Conjectures file. That
+      statement does not imply the concrete question formalized here, which needs a single graph
+      with degree sums below 3n/2; this project is independent of it.
+
+status:
+  scope: >-
+    Complete: the Formal Conjectures statement is proved as stated, with no sorry and only the
+    standard axioms. The value of h(n) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib and Python (networkx, scipy).
+        It chose the statement from a systematic comparison of unproved Formal Conjectures
+        statements with all Palomar entries and open Formal Conjectures pull requests, found the
+        witness by optimising part sizes of blow-ups of all small graphs and then searching
+        integer sizes, and wrote the proof, compiling it repeatedly.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to work autonomously on whichever registry entries it judged
+        best.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: "None. The theorem is copied verbatim from Formal Conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared character by character with the Formal Conjectures file at the
+    commit above. The edge count and triangle degree sums were also checked independently in
+    Python. No independent human mathematical review has been performed.
+
+alignment:
+  namespace: "Erdos1033"
+  statements:
+    - source: "Erdős Problem 1033, the question whether h(n) ≥ 3n/2"
+      lean: "Erdos1033.erdos_1033.variants.three_halves"
+      module: "Challenge"
+      status: "disproved"
+      note: "Answered negatively by an explicit graph on 61 vertices."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statement; Palomar's starter template.
